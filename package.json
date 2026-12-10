@@ -1,0 +1,20 @@
+{
+  "name": "api-biblioteca",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API REST de Biblioteca con Swagger, Supabase y Netlify",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "express": "^4.19.2",
+    "serverless-http": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.25.0"
+  }
+}

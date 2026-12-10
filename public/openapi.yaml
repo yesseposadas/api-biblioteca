@@ -1,0 +1,214 @@
+
+openapi: 3.0.3
+info:
+  title: API Biblioteca
+  description: API REST de una biblioteca conectada a Supabase.
+  version: 1.0.0
+
+servers:
+  - url: /api
+
+paths:
+  /health:
+    get:
+      summary: Verifica que la API responde
+      responses:
+        '200':
+          description: API funcionando
+
+  /categorias:
+    get:
+      summary: Lista las categorías
+      responses:
+        '200':
+          description: Lista de categorías
+
+  /autores:
+    get:
+      summary: Lista los autores
+      responses:
+        '200':
+          description: Lista de autores
+
+  /socios:
+    get:
+      summary: Lista los socios
+      responses:
+        '200':
+          description: Lista de socios
+
+  /libros:
+    get:
+      summary: Lista los libros
+      parameters:
+        - in: query
+          name: categoria_id
+          schema:
+            type: integer
+          required: false
+          description: Filtra los libros por categoría
+      responses:
+        '200':
+          description: Lista de libros
+
+    post:
+      summary: Registra un libro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - titulo
+                - isbn
+                - anio_publicacion
+                - ejemplares_disponibles
+                - categoria_id
+                - autor_id
+              properties:
+                titulo:
+                  type: string
+                  example: Cien años de soledad
+                isbn:
+                  type: string
+                  example: "9780307474728"
+                anio_publicacion:
+                  type: integer
+                  example: 1967
+                ejemplares_disponibles:
+                  type: integer
+                  example: 5
+                categoria_id:
+                  type: integer
+                  example: 1
+                autor_id:
+                  type: integer
+                  example: 1
+      responses:
+        '201':
+          description: Libro creado
+        '400':
+          description: Datos inválidos
+        '409':
+          description: ISBN duplicado
+
+  /libros/{id}:
+    get:
+      summary: Consulta un libro por su ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Libro encontrado
+        '404':
+          description: Libro no encontrado
+
+    put:
+      summary: Actualiza un libro
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                isbn:
+                  type: string
+                anio_publicacion:
+                  type: integer
+                ejemplares_disponibles:
+                  type: integer
+                categoria_id:
+                  type: integer
+                autor_id:
+                  type: integer
+      responses:
+        '200':
+          description: Libro actualizado
+        '400':
+          description: Datos inválidos
+        '404':
+          description: Libro no encontrado
+        '409':
+          description: Conflicto de ISBN
+
+    delete:
+      summary: Elimina un libro
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Libro eliminado
+        '404':
+          description: Libro no encontrado
+        '409':
+          description: No se puede eliminar por una relación existente
+
+  /prestamos:
+    get:
+      summary: Lista los préstamos
+      responses:
+        '200':
+          description: Lista de préstamos
+
+    post:
+      summary: Registra un préstamo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - libro_id
+                - socio_id
+              properties:
+                libro_id:
+                  type: integer
+                  example: 1
+                socio_id:
+                  type: integer
+                  example: 1
+      responses:
+        '201':
+          description: Préstamo registrado
+        '400':
+          description: Datos inválidos
+        '404':
+          description: Libro o socio no encontrado
+        '409':
+          description: No hay ejemplares disponibles
+
+  /prestamos/{id}/devolver:
+    put:
+      summary: Registra la devolución de un préstamo
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Préstamo devuelto
+        '404':
+          description: Préstamo no encontrado
+        '409':
+          description: El préstamo ya fue devuelto
